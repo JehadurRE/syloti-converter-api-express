@@ -9,17 +9,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "src/app.js",
-      "methods": ["GET", "POST", "OPTIONS"]
+      "dest": "src/app.js"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production"
-  },
-  "functions": {
-    "src/app.js": {
-      "memory": 1024,
-      "maxDuration": 10
-    }
-  }
+  ]
 }
