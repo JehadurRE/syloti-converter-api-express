@@ -23,6 +23,9 @@ app.use(express.json());
 // // Swagger UI route
 // app.get("/api/docs", swaggerUi.setup(swaggerDocument));
 
+// Serve Swagger UI static files
+app.use("/api/docs/static", express.static(path.join(__dirname, "../node_modules/swagger-ui-dist")));
+
 
 // Swagger UI route
 app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
