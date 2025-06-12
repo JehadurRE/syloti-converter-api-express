@@ -1,6 +1,6 @@
 {
   "name": "syloti-converter-api-express",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "API for converting text between Bangla, Syloti Nagri, and phonetic scripts",
   "main": "src/app.js",
   "scripts": {
