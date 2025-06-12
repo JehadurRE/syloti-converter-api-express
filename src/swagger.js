@@ -5,7 +5,7 @@ const swaggerDocument = {
   openapi: "3.0.0",
   info: {
     title: "Syloti Nagri Converter API",
-    version: "1.0.0",
+    version: "2.0.0",
     description: "API for converting text between Bangla, Syloti Nagri, and phonetic scripts",
   },
   servers: [
@@ -13,6 +13,14 @@ const swaggerDocument = {
       url: "http://localhost:3000",
       description: "Local server",
     },
+    {
+      url: "http://nagri.jehadurre.icu",
+      description: "Syloti Nagri Converter API",
+    },
+    {
+      url: "https://syloti-converter-api-express.vercel.app",
+      description: "Local server",
+    }
   ],
   paths: {
     "/api/convert/bangla-to-syloti": {
@@ -25,7 +33,7 @@ const swaggerDocument = {
               schema: {
                 type: "object",
                 properties: {
-                  text: { type: "string", example: "আমি ভালো আছি" },
+                  text: { type: "string", example: "আমি ভালো নেই" },
                 },
                 required: ["text"],
               },
@@ -40,7 +48,7 @@ const swaggerDocument = {
                 schema: {
                   type: "object",
                   properties: {
-                    convertedText: { type: "string", example: "ꠀꠝꠤ ꠜꠣꠟꠧ ꠀꠍꠤ" },
+                    convertedText: { type: "string", example: "ꠀꠝꠤ ꠜꠣꠟꠧ ꠘꠦꠁ" },
                   },
                 },
               },
@@ -61,7 +69,7 @@ const swaggerDocument = {
               schema: {
                 type: "object",
                 properties: {
-                  text: { type: "string", example: "ꠀꠝꠤ ꠜꠣꠟꠧ ꠀꠍꠤ" },
+                  text: { type: "string", example: "ꠀꠝꠤ ꠜꠣꠟꠧ ꠘꠦꠁ" },
                 },
                 required: ["text"],
               },
@@ -76,7 +84,7 @@ const swaggerDocument = {
                 schema: {
                   type: "object",
                   properties: {
-                    convertedText: { type: "string", example: "আমি ভালো আছি" },
+                    convertedText: { type: "string", example: "আমি ভালো নেই" },
                   },
                 },
               },
@@ -97,7 +105,7 @@ const swaggerDocument = {
               schema: {
                 type: "object",
                 properties: {
-                  text: { type: "string", example: "ami valo asi" },
+                  text: { type: "string", example: "ami valo nei" },
                 },
                 required: ["text"],
               },
@@ -112,7 +120,7 @@ const swaggerDocument = {
                 schema: {
                   type: "object",
                   properties: {
-                    convertedText: { type: "string", example: "ꠀꠝꠤ ꠛꠣꠟꠧ ꠀꠡꠤ" },
+                    convertedText: { type: "string", example: "ꠀꠝꠤ ꠛꠣꠟꠧ ꠘꠦꠁ" },
                   },
                 },
               },
