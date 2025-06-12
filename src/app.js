@@ -17,7 +17,7 @@ app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Root endpoint
 app.get("/", (req, res) => {
-  res.json({ message: "Welcome to the Syloti Nagri Converter API" });
+  res.json({ message: "Welcome to the Syloti Nagri Converter API" , author: "JehadurRE", version: "2.0.0" });
 });
 
 // Error handling middleware
