@@ -5,6 +5,8 @@ const cors = require("cors");
 const convertRoutes = require("./routes/convert");
 const { swaggerUi, swaggerDocument } = require("./swagger");
 const path = require("path");
+const authMiddleware = require("./middleware/auth");
+const adminRoutes = require("./routes/admin");
 
 
 const app = express();
@@ -30,8 +32,11 @@ app.use("/api/docs/static", express.static(path.join(__dirname, "../node_modules
 // Swagger UI route
 app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-// Routes
-app.use("/api/convert", convertRoutes);
+// Protected Conversion Routes
+app.use("/api/convert",authMiddleware, convertRoutes);
+
+// Admin routes
+app.use("/api/admin", adminRoutes);
 
 // Root endpoint
 app.get("/", (req, res) => {
@@ -45,6 +50,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
+console.log(`Server is starting on port ${PORT}...`);
+// Start the server
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`API documentation available at http://localhost:${PORT}/api/docs`);

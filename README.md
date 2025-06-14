@@ -1,165 +1,246 @@
-# Syloti Nagri Converter API
+# Syloti Nagri Converter API 🌐
 
-A REST API for converting text between Bangla, Syloti Nagri, and phonetic (Banglish) scripts.
+A robust and secure REST API for converting text between **Bangla**, **Syloti Nagri**, and **phonetic scripts**, designed to preserve and promote the Syloti Nagri script. Built with modern technologies and hosted on Vercel, this API is perfect for developers, linguists, and enthusiasts working with South Asian scripts. 🚀
 
-## Installation
+---
 
-1. Clone the repository:
+## ✨ Features
+
+- **Text Conversion**: Seamlessly convert text between Bangla, Syloti Nagri, and phonetic scripts.
+- **Token-Based Authentication**: Secure access with API tokens stored in Supabase, including demo tokens with rate limits (100 requests/hour).
+- **Rate Limiting**: Demo tokens include `X-RateLimit-Remaining` headers for usage tracking.
+- **GET & POST Support**: Flexible endpoints with POST for large texts and GET for short queries (max 500 characters).
+- **Interactive Documentation**: Explore the API with Swagger UI at `/api/docs`.
+- **Scalable Backend**: Powered by Express.js and Supabase, deployed on Vercel for reliability.
+- **Admin Features**: Create new API tokens via a secure admin endpoint.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend**: Node.js, Express.js
+- **Database**: Supabase (PostgreSQL) for token storage and rate limiting
+- **Authentication**: bcrypt for token hashing
+- **API Documentation**: Swagger UI
+- **Deployment**: Vercel
+- **Dependencies**: cors, swagger-ui-express, @supabase/supabase-js
+- **Development**: nodemon for local development
+
+---
+## Use This API
+The API in live on nagri.jehadurre.icu. Interactive API documentation is available via Swagger UI:
+- Production: `http://nagri.jehadurre.icu/api/docs`
+- You can also use the following dummy token to use on your project for testing purpose. Better is to deploy it on your own with vercel free plan . 
+  ```
+  demo-token-123
+  ```
+
+## 📚 Installation & Setup
+
+Follow these steps to run the API locally:
+
+### Prerequisites
+- Node.js (v18.x recommended)
+- npm (v8.x or higher)
+- Supabase account ([Sign up](https://supabase.com))
+- Vercel CLI (optional for deployment)
+
+### Steps
+1. **Clone the Repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/JehadurRE/syloti-converter-api.git
    cd syloti-converter-api
    ```
 
-2. Install dependencies:
+2. **Install Dependencies**:
    ```bash
    npm install
    ```
 
-3. Create a `.env` file with the following content:
-   ```
-   PORT=3000
-   ```
+3. **Set Up Supabase**:
+   - Create a new project in [Supabase Dashboard](https://supabase.com/dashboard).
+   - Run the following SQL in Supabase SQL Editor to create tables:
+     ```sql
+     CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
-4. Start the server:
-   ```bash
-   npm start
-   ```
+     CREATE TABLE tokens (
+       id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+       token TEXT UNIQUE NOT NULL,
+       user_id TEXT,
+       is_demo BOOLEAN DEFAULT FALSE,
+       rate_limit INTEGER,
+       created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+     );
 
-5. For development with auto-restart:
+     CREATE TABLE requests (
+       id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+       token_id UUID REFERENCES tokens(id) ON DELETE CASCADE,
+       timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+     );
+
+     ALTER TABLE tokens ENABLE ROW LEVEL SECURITY;
+     ALTER TABLE requests ENABLE ROW LEVEL SECURITY;
+
+     CREATE POLICY "Allow read tokens for authenticated" ON tokens
+       FOR SELECT USING (true);
+     CREATE POLICY "Allow insert requests for authenticated" ON requests
+       FOR INSERT WITH CHECK (true);
+     ```
+   - Copy your Supabase `Project URL` and `Service Role Key` from Settings > API.
+
+4. **Configure Environment Variables**:
+   Create a `.env` file in the root directory:
+   ```
+   SUPABASE_URL=https://<your-supabase-project-id>.supabase.co
+   SUPABASE_ANON_KEY=<your-supabase-service-role-key>
+   ADMIN_TOKEN=<your-admin-token>
+   ```
+   Replace placeholders with your Supabase credentials and a secure admin token (e.g., `admin-secret-456`).
+
+5. **Run Locally**:
    ```bash
    npm run dev
    ```
+   The server will start on `http://localhost:3000`. Access API documentation at `http://localhost:3000/api/docs`.
 
-## Endpoints
-
-- `POST /api/convert/bangla-to-syloti`: Convert Bangla to Syloti Nagri
-- `POST /api/convert/syloti-to-bangla`: Convert Syloti Nagri to Bangla
-- `POST /api/convert/phonetic-to-syloti`: Convert Phonetic (Banglish) to Syloti Nagri
-- `GET /api/docs`: View Swagger API documentation
-
-## Example Request
-
-```bash
-curl -X POST http://localhost:3000/api/convert/bangla-to-syloti \
--H "Content-Type: application/json" \
--d '{"text": "আমি ভালো আছি"}'
-```
-
-**Response:**
-```json
-{
-  "convertedText": "ꠀꠝꠤ ꠜꠣꠟꠧ ꠀꠍꠤ"
-}
-```
-
-## API Documentation
-
-Access the interactive Swagger UI at: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
-
-## License
-
-MIT
+6. **Create a Demo Token**:
+   - Generate a hashed token:
+     ```javascript
+     const bcrypt = require("bcrypt");
+     bcrypt.hash("demo-token-123", 10).then(hash => console.log(hash));
+     ```
+   - Insert into Supabase `tokens` table:
+     ```sql
+     INSERT INTO tokens (token, is_demo, rate_limit)
+     VALUES ('<hashed-token>', TRUE, 100);
+     ```
 
 ---
 
-## Setup Instructions
+## 🚀 Usage
 
-1. **Create the Project Directory**:
-   ```bash
-   mkdir syloti-converter-api
-   cd syloti-converter-api
-   ```
+### Base URL
+- Local: `http://localhost:3000/api`
+- Production: `https://syloti-converter-api-express.vercel.app/api`
 
-2. Initialize the Project:
-   ```bash
-   npm init -y
-   ```
+### Authentication
+All conversion endpoints require a Bearer token in the `Authorization` header. Use the demo token (`demo-token-123`) for testing, limited to 100 requests per hour.
 
-3. Install Dependencies:
-   ```bash
-   npm install express cors swagger-ui-express
-   npm install --save-dev nodemon
-   ```
-
-4. Create the File Structure:
-
-   - `src/` directory with subdirectories: `converters/`, `routes/`, and `middleware/`
-   - Save each code snippet in the respective file as shown above.
-   - Create `package.json`, `.env`, and `README.md` in the root directory.
-
-5. Run the API:
-   ```bash
-   npm start
-   ```
-   Or for development with auto-restart:
-   ```bash
-   npm run dev
-   ```
-
-6. Access the API:
-   - Base URL: [http://localhost:3000](http://localhost:3000)
-   - Swagger docs: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
-
-## Testing the API
-
-You can test the API using tools like Postman or cURL. Here are example requests:
-
-### 1. Bangla to Syloti Nagri
-
+### Example: Convert Bangla to Syloti Nagri (POST)
 ```bash
 curl -X POST http://localhost:3000/api/convert/bangla-to-syloti \
+-H "Authorization: Bearer demo-token-123" \
 -H "Content-Type: application/json" \
--d '{"text": "আমি ভালো আছি"}'
+-d '{"text": "আমি ভালো নেই"}'
 ```
 
-**Response:**
+**Response**:
 ```json
 {
-  "convertedText": "ꠀꠝꠤ ꠜꠣꠟꠧ ꠀꠍꠤ"
+  "convertedText": "ꠀꠝꠤ ꠜꠣꠟꠧ ꠘꠦꠁ"
 }
 ```
+**Headers**:
+```
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 99
+```
 
-### 2. Syloti Nagri to Bangla
-
+### Example: Convert Bangla to Syloti Nagri (GET, short text)
 ```bash
-curl -X POST http://localhost:3000/api/convert/syloti-to-bangla \
--H "Content-Type: application/json" \
--d '{"text": "ꠀꠝꠤ ꠜꠣꠟꠧ ꠀꠍꠤ"}'
+curl -X GET "http://localhost:3000/api/convert/bangla-to-syloti?text=আমি ভালো নেই" \
+-H "Authorization: Bearer demo-token-123"
 ```
 
-**Response:**
-```json
-{
-  "convertedText": "আমি ভালো আছি"
-}
-```
-
-### 3. Phonetic to Syloti Nagri
-
+### Example: Create a New Token (Admin Only)
 ```bash
-curl -X POST http://localhost:3000/api/convert/phonetic-to-syloti \
+curl -X POST http://localhost:3000/api/admin/tokens \
+-H "Authorization: Bearer admin-secret-456" \
 -H "Content-Type: application/json" \
--d '{"text": "ami valo asi"}'
+-d '{"token": "my-secret-token", "is_demo": false}'
 ```
 
-**Response:**
+**Response**:
 ```json
 {
-  "convertedText": "ꠀꠝꠤ ꠛꠣꠟꠧ ꠀꠡꠤ"
+  "message": "Token created successfully",
+  "token_id": "<uuid>"
 }
 ```
 
-### 4. Invalid Input
+### Available Endpoints
+- `POST /convert/bangla-to-syloti`: Convert Bangla to Syloti Nagri
+- `GET /convert/bangla-to-syloti?text=...`: Convert short Bangla text
+- `POST /convert/syloti-to-bangla`: Convert Syloti Nagri to Bangla
+- `GET /convert/syloti-to-bangla?text=...`: Convert short Syloti Nagri text
+- `POST /convert/phonetic-to-syloti`: Convert phonetic to Syloti Nagri
+- `GET /convert/phonetic-to-syloti?text=...`: Convert short phonetic text
+- `POST /admin/tokens`: Create a new API token (admin only)
 
-```bash
-curl -X POST http://localhost:3000/api/convert/bangla-to-syloti \
--H "Content-Type: application/json" \
--d '{}'
-```
+Explore all endpoints at `/api/docs` (Swagger UI).
 
-**Response:**
-```json
-{
-  "error": "Invalid input: 'text' field is required and must be a string"
-}
-```
+---
+
+## 📖 API Documentation
+
+Interactive API documentation is available via Swagger UI:
+- Local: `http://localhost:3000/api/docs`
+- Production: `https://syloti-converter-api-express.vercel.app/api/docs`
+
+Use the Swagger interface to test endpoints with your API token.
+
+---
+
+## 👨‍💻 Author
+
+**JehadurRE**  
+A passionate developer dedicated to preserving linguistic heritage through technology. Building tools to make South Asian scripts like Syloti Nagri accessible to all. 🌟
+
+- **GitHub**: [github.com/JehadurRE](https://github.com/JehadurRE)
+- **LinkedIn**: [linkedin.com/in/jehadurre](https://linkedin.com/in/jehadurre)
+- **X**: [x.com/JehadurRE](https://x.com/JehadurRE)
+- **Email**: emran.jehadur@gmail.com 
+- **Website/Blog**: [jehadurre.icu](https://jehadurre.icu)
+
+Feel free to connect for collaboration or feedback! 📬
+
+---
+
+## 🤝 Contributors
+
+This project is open to contributions! Current contributors:
+
+- **[JehadurRE](https://github.com/JehadurRE)**: Project creator and lead developer
+
+Want to contribute? Fork the repo, create a pull request, or open an issue. Check out the [Contributing Guide](CONTRIBUTING.md) (create if needed) for details.
+
+---
+
+## 💸 Support the Project
+
+Running the API on Vercel and Supabase incurs costs. If you find this project valuable, consider supporting its maintenance through a donation! Your contributions help keep the API free and accessible for everyone. 🙏
+
+- **Patreon**: [patreon.com/JehadurRE](https://patreon.com/JehadurRE)
+- **Buy Me a Coffee**: [buymeacoffee.com/JehadurRE](https://buymeacoffee.com/JehadurRE) 
+- **PayPal**: [paypal.me/JehadurRE](https://paypal.me/JehadurRE) 
+
+
+Every little bit helps! Thank you for your generosity. ☕
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE). Feel free to use, modify, and distribute the code, but please include the license and give credit. 🖍️
+
+---
+
+## 📬 Contact
+
+Have questions, suggestions, or want to collaborate? Reach out!
+
+- **Email**: confuse@jehadurre.icu 
+- **GitHub Issues**: [Create an issue](https://github.com/JehadurRE/syloti-converter-api/issues)
+- **X**: DM me at [x.com/JehadurRE](https://x.com/JehadurRE)
+
+Let’s make Syloti Nagri shine together! 🌍
