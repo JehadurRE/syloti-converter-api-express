@@ -12,7 +12,12 @@ const adminRoutes = require("./routes/admin");
 const app = express();
 
 // Middleware
-app.use(cors());
+// Explicit CORS configuration
+app.use(cors({
+  origin: '*', // or replace '*' with your frontend URL in production
+  exposedHeaders: ['x-ratelimit-remaining', 'x-ratelimit-limit', 'x-ratelimit-reset']
+}));
+
 app.use(express.json());
 
 
