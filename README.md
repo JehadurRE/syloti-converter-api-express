@@ -28,8 +28,9 @@ A robust and secure REST API for converting text between **Bangla**, **Syloti Na
 
 ---
 ## Use This API
-The API in live on nagri.jehadurre.icu. Interactive API documentation is available via Swagger UI:
-- Production: `http://nagri.jehadurre.icu/api/docs`
+The API is live at [https://syloti-converter-api-express.vercel.app](https://syloti-converter-api-express.vercel.app). Interactive API documentation is available via Swagger UI:
+- Production: [https://syloti-converter-api-express.vercel.app/api/docs/](https://syloti-converter-api-express.vercel.app/api/docs/)
+- Live frontend: [https://syloti.jehadurre.me](https://syloti.jehadurre.me) (source: [syloti-nagri-bangla-translator](https://github.com/JehadurRE/syloti-nagri-bangla-translator))
 - You can also use the following dummy token to use on your project for testing purpose. Better is to deploy it on your own with vercel free plan . 
   ```
   demo-token-123
@@ -48,8 +49,8 @@ Follow these steps to run the API locally:
 ### Steps
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/JehadurRE/syloti-converter-api.git
-   cd syloti-converter-api
+   git clone https://github.com/JehadurRE/syloti-converter-api-express.git
+   cd syloti-converter-api-express
    ```
 
 2. **Install Dependencies**:
@@ -185,7 +186,7 @@ Explore all endpoints at `/api/docs` (Swagger UI).
 
 Interactive API documentation is available via Swagger UI:
 - Local: `http://localhost:3000/api/docs`
-- Production: `https://syloti-converter-api-express.vercel.app/api/docs`
+- Production: [https://syloti-converter-api-express.vercel.app/api/docs/](https://syloti-converter-api-express.vercel.app/api/docs/)
 
 Use the Swagger interface to test endpoints with your API token.
 
@@ -198,9 +199,9 @@ A passionate developer dedicated to preserving linguistic heritage through techn
 
 - **GitHub**: [github.com/JehadurRE](https://github.com/JehadurRE)
 - **LinkedIn**: [linkedin.com/in/jehadurre](https://linkedin.com/in/jehadurre)
-- **X**: [x.com/JehadurRE](https://x.com/JehadurRE)
+- **X**: [x.com/jehadur_rahman](https://x.com/jehadur_rahman)
 - **Email**: emran.jehadur@gmail.com 
-- **Website/Blog**: [jehadurre.icu](https://jehadurre.icu)
+- **Website/Blog**: [jehadurre.me](https://jehadurre.me)
 
 Feel free to connect for collaboration or feedback! 📬
 
@@ -221,7 +222,6 @@ Want to contribute? Fork the repo, create a pull request, or open an issue. Chec
 Running the API on Vercel and Supabase incurs costs. If you find this project valuable, consider supporting its maintenance through a donation! Your contributions help keep the API free and accessible for everyone. 🙏
 
 - **Patreon**: [patreon.com/JehadurRE](https://patreon.com/JehadurRE)
-- **Buy Me a Coffee**: [buymeacoffee.com/JehadurRE](https://buymeacoffee.com/JehadurRE) 
 - **PayPal**: [paypal.me/JehadurRE](https://paypal.me/JehadurRE) 
 
 
@@ -239,8 +239,8 @@ This project is licensed under the [MIT License](LICENSE). Feel free to use, mod
 
 Have questions, suggestions, or want to collaborate? Reach out!
 
-- **Email**: confuse@jehadurre.icu 
-- **GitHub Issues**: [Create an issue](https://github.com/JehadurRE/syloti-converter-api/issues)
-- **X**: DM me at [x.com/JehadurRE](https://x.com/JehadurRE)
+- **Email**: confuse@jehadurre.me
+- **GitHub Issues**: [Create an issue](https://github.com/JehadurRE/syloti-converter-api-express/issues)
+- **X**: DM me at [x.com/jehadur_rahman](https://x.com/jehadur_rahman)
 
 Let’s make Syloti Nagri shine together! 🌍
