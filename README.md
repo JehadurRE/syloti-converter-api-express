@@ -41,7 +41,7 @@ The API is live at [https://syloti-converter-api-express.vercel.app](https://syl
 Follow these steps to run the API locally:
 
 ### Prerequisites
-- Node.js (v18.x recommended)
+- Node.js (v26.x recommended)
 - npm (v8.x or higher)
 - Supabase account ([Sign up](https://supabase.com))
 - Vercel CLI (optional for deployment)
